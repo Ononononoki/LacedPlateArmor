@@ -1,0 +1,28 @@
+# only these public files are ever committed: the source, the project, the art the dll carries, the Thunderstore texts and icon.
+# notes, research, tests, tools, builds and zips stay on the developer's computer
+*
+!*/
+!.gitignore
+!LICENSE
+!.github/README.md
+!SamuraiArmorPrototype.csproj
+!src/*.cs
+!publishing/package/manifest.json
+!publishing/package/README.md
+!publishing/package/CHANGELOG.md
+!publishing/icon.png
+!art/icons/status_*.png
+!art/shaders/ImmovableRefraction.shader
+!art/shaders/ImmovableShaderBuild.cs
+!art/shaders/samurai_immovable
+!art/styles/style2/game/*.bin
+!art/styles/style2/display/*.bin
+!art/styles/style2/*_atlas.png
+!art/styles/style2/*_surface.png
+!art/styles/style2/icons/item_*.png
+/output/
+/tmp/
+/test/
+/test_build/
+/test_results/
+/references/

@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>SamuraiArmorPrototype</AssemblyName>
+    <RootNamespace>SamuraiArmorPrototype</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Version Condition="'$(ThunderstoreBuild)' != 'true'">10.5.15</Version>
+    <Version Condition="'$(ThunderstoreBuild)' == 'true'">1.0.0</Version>
+    <DefineConstants Condition="'$(ThunderstoreBuild)' == 'true'">$(DefineConstants);THUNDERSTORE_BUILD</DefineConstants>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GamePath Condition="'$(GamePath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Valheim</GamePath>
+    <ProfilePath Condition="'$(ProfilePath)' == ''">$(AppData)\Thunderstore Mod Manager\DataFolder\Valheim\profiles\Vanilla_plus</ProfilePath>
+    <Managed>$(GamePath)\valheim_Data\Managed</Managed>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Compile Include="src\*.cs" />
+    <Reference Include="BepInEx"><HintPath>$(ProfilePath)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(ProfilePath)\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Jotunn"><HintPath>$(ProfilePath)\BepInEx\plugins\ValheimModding-Jotunn\Jotunn.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="assembly_valheim"><HintPath>$(Managed)\assembly_valheim.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="assembly_utils"><HintPath>$(Managed)\assembly_utils.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="assembly_guiutils"><HintPath>$(Managed)\assembly_guiutils.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(Managed)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(Managed)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AssetBundleModule"><HintPath>$(Managed)\UnityEngine.AssetBundleModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AnimationModule"><HintPath>$(Managed)\UnityEngine.AnimationModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(Managed)\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>$(Managed)\UnityEngine.ParticleSystemModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="art\icons\status_*.png" LogicalName="SamuraiArmorPrototype.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="art\shaders\samurai_immovable" LogicalName="SamuraiArmorPrototype.samurai_immovable" />
+    <EmbeddedResource Include="art\styles\style2\game\*.bin;art\styles\style2\*_atlas.png;art\styles\style2\*_surface.png;art\styles\style2\icons\item_*.png;art\styles\style2\display\*.bin" LogicalName="SamuraiArmorPrototype.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="CopyTestBuild" AfterTargets="Build" Condition="'$(ThunderstoreBuild)' != 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\test_build" />
+  </Target>
+</Project>

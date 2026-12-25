@@ -1,0 +1,10 @@
+{
+  "name": "LacedPlateArmor",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/Ononononoki/LacedPlateArmor",
+  "description": "Four craftable samurai armor sets with their own playstyles, from light Bloodbone to heavy Ashforged plate. Original idea and designs by Deka.",
+  "dependencies": [
+    "denikson-BepInExPack_Valheim-5.4.2360",
+    "ValheimModding-Jotunn-2.30.2"
+  ]
+}
